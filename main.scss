@@ -1,0 +1,136 @@
+
+@import 'variables';
+@import 'mixins';
+@import 'placeholders';
+
+/* Base Styling */
+body {
+  font-family: Arial, sans-serif;
+  background: $bg-color;
+  color: $text-color;
+}
+
+/* Advanced Selectors */
+nav {
+  ul {
+    > li:first-child {
+      background: $primary-color;
+    }
+  }
+}
+
+h2 + p {
+  color: darkgreen;
+}
+
+section.text-center.py-4.bg-light:has(h3) {
+  @include border-style(1px, dashed, $hover-color);
+}
+
+:is(header, footer) {
+  @extend %nav-padding;
+}
+
+:where(nav, section) {
+  margin: 10px;
+}
+
+input {
+  &:checked {
+    @include border-style(2px, solid, green);
+  }
+
+  &:disabled {
+    background: #ccc;
+  }
+
+  &:placeholder-shown {
+    border-left: 3px solid orange;
+  }
+
+  &:autofill {
+    background-color: #ffffe0;
+  }
+
+  &[type="email"]:user-invalid {
+    @include border-style(2px, solid, $error-color);
+    background-color: $warning-bg;
+  }
+
+  &:has(+ label) {
+    border: 1px dotted blue;
+  }
+}
+
+img {
+  &:only-of-type {
+    border: 3px solid limegreen;
+  }
+
+  &:empty {
+    display: none;
+  }
+
+  &[loading="lazy"] {
+    opacity: 0.9;
+  }
+}
+
+a:focus-visible {
+  @include focus-outline(red);
+}
+
+button:focus-visible {
+  @include focus-outline(purple);
+}
+
+header {
+  background: $secondary-color;
+  color: white;
+  padding: 1em;
+  @extend %centered-text;
+}
+
+.nav-menu {
+  a {
+    color: white;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+section:has(> img[alt]) {
+  box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+
+:is(h1, h2, h3, h4, h5, h6):hover {
+  color: $hover-color;
+}
+
+:where(article, aside, nav):not(:has(p)) {
+  background-color: $primary-color;
+}
+
+:modal {
+  outline: 2px dashed red;
+}
+
+/* Demonstrating @each, @if, @function */
+$elements: (plant1, plant2, plant3, flowerbox);
+
+@function double($size) {
+  @return $size * 2;
+}
+
+@each $el in $elements {
+  .item-#{$el} {
+    width: double(10px);
+
+    @if str-length($el) > 6 {
+      border: 2px dashed orange;
+    }
+  }
+}
